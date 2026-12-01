@@ -1,5 +1,98 @@
 # Managed image releases
 
+## Managed 1.7.5 (0.72.6)
+
+## Managed Nango 1.7.5 (application 0.72.6)
+
+- **Released:** 2026-12-01
+- **Docker image:** `nangohq/nango:managed-1.7.5-0.72.6-a4c755ee7e620ea8578826627a11994b374f3ff0`
+- **Image digest:** `sha256:71107795c7c764e486b7acb82521400e4ac4a0579bafc46bd41210fb88c5046b`
+- **Pin CLI to:** `0.72.6`
+- **Compare:** https://github.com/NangoHQ/nango/compare/760ad16855ca84e3abf92a75ee77ed2f5aa27ba3...a4c755ee7e620ea8578826627a11994b374f3ff0
+- **Public changelog:** https://nango.dev/docs/updates/changelog
+
+### Verify the image
+
+The image is signed with [cosign](https://docs.sigstore.dev/cosign/) by Nango's release workflow. To check the signature of this release's exact image:
+
+```bash
+cosign verify nangohq/nango@sha256:71107795c7c764e486b7acb82521400e4ac4a0579bafc46bd41210fb88c5046b \
+  --certificate-identity https://github.com/NangoHQ/nango/.github/workflows/managed-release.yaml@refs/heads/master \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+### Changes
+
+## [Unreleased]
+
+### Added
+
+- *(agent-sessions)* Return tool tags when listing and searching tools (NAN-8497) (#8452)
+- *(agent)* Store large agent session tool results as records (NAN-8349) (#8357)
+- *(agent)* Hide agent session results from the records API (NAN-8350) (#8358)
+- *(integrations)* Add support for adobe analytics (#8453)
+- *(webapp)* Group a turn's tool calls into one collapsed row (#8341)
+- *(webapp)* Open the integration page on Settings and make the catalog's added state clearer (#8451)
+- *(webapp)* Distinguish playground messages from agent session output (#8365)
+- Add the license and usage reporting section to the Self-Managed guide (#8374)
+- *(webhooks)* Add support for okta event hooks (#8344)
+- *(integrations)* Add support for SpotDraft MCP (#8463)
+- *(integrations)* Add support for Carta (#8299)
+- *(integrations)* Add support for new providers (#8461)
+- *(webapp)* Align the function lists on the catalog and integration pages (#8459)
+- *(webapp)* Show your existing test connection on the integration page (#8335)
+- Load the template catalog one provider at a time (#8386)
+- *(webhooks)* Add Microsoft Graph webhook routing to the microsoft provider (#8353)
+- *(server)* Agent-session REST endpoint for tool listing (#8384)
+- *(integrations)* Add support for new providers (#8490)
+- *(integrations)* Add support for new providers (#8494)
+- *(self-hosting)* Report active connections for billing (NAN-8467) (#8442)
+- *(integrations)* Add support for new providers (#8498)
+- *(self-hosting)* Report the total number of connections (NAN-8467) (#8443)
+- *(integrations)* Add support for new providers (#8497)
+- *(jobs)* Run functions from inline source (NAN-8351) (#8413)
+- *(agent)* Add the nango_query_result meta tool (NAN-8353) (#8455)
+- *(runner)* Load a stored agent session result as a function input (NAN-8352) (#8378)
+- *(email)* Support sending through AWS SES (#8491)
+- *(jobs)* Mint task tokens and let runners use them (#7993)
+
+### Changed
+
+- Remove function idling on free plan (#8416)
+- Update version in manifest
+- Clarify OAuth client overrides for headless auth (#8207)
+- Document nango.auth credentials for every auth mode (#8346)
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/8e3a15206016ad0cba462c49fe8f4dbf26183075 by Marcin Dobrowolski
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/754beaf001e1a0657e45f85defdbd33829c80a62 by Marcin Dobrowolski
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/db7ede1a7ac91b8c902d0eb6f76bd32f8ddd6728 by Marcin Dobrowolski
+- Update pre-built tool count to 27,000+ (#8489)
+- Agent session tool catalog -> shared service (#8381)
+- Move agent session preparation to shared services (#8382)
+- Changelog entries for November 26 (#8493)
+- Remove the template sync to Sanity (#8496)
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/e02ae3132cca357f0ad454f2561255a6bd1731e6 by Victor Lang'at
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/922d0417cce859f23e3612511689e31d5aef9171 by Victor Lang'at
+- *(integrations)* Say where to set the key instead of "as the docs show" (#8502)
+- *(server)* Move agent playground services into a folder (#8446)
+- Update API count to 1,500+ (#8504)
+- *(agent)* Rename nango_run_code to nango_query_result (NAN-8353) (#8454)
+
+### Fixed
+
+- *(webapp)* Fix the breadcrumbs on the add-integration page (#8448)
+- *(webapp)* Fix Getting Started explore tiles to match Figma (#8445)
+- Functions file location (#8469)
+- *(integrations)* Accept grok_ API keys for cursor and cursor-admin (#8466)
+- *(orchestrator)* Return 429 when task cap is exceeded (#8462)
+- *(webapp,database)* Index _nango_sync_configs.nango_config_id and add pending state to DestructiveActionModal (#8449)
+- *(connect-ui)* Stop search engines indexing Connect UI (#8484)
+- Function filelocation in db (#8470)
+- *(agent)* Match the closest of tied tool search results (NAN-8566) (#8486)
+- *(webapp)* Fix code blocks ignoring the system theme change (#8472)
+- *(self-hosting)* Count connections without loading shared (NAN-8467) (#8521)
+- *(sso)* Use external id (#8487)
+- *(logs)* Attach OpenSearch retention policies through ism_template (#8485)
+
 ## Managed 1.7.4 (0.72.6)
 
 ## Managed Nango 1.7.4 (application 0.72.6)
