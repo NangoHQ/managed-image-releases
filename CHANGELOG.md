@@ -1,5 +1,108 @@
 # Managed image releases
 
+## Managed 1.7.6 (0.72.6)
+
+## Managed Nango 1.7.6 (application 0.72.6)
+
+- **Released:** 2026-12-08
+- **Docker image:** `nangohq/nango:managed-1.7.6-0.72.6-b1d4e59764f864c14f23ef28506dbd1739017717`
+- **Image digest:** `sha256:415de7f9a239d86a88de4c3800db68a2cc6ec2d6ba726752a30b918d3c857410`
+- **Pin CLI to:** `0.72.6`
+- **Compare:** https://github.com/NangoHQ/nango/compare/a4c755ee7e620ea8578826627a11994b374f3ff0...b1d4e59764f864c14f23ef28506dbd1739017717
+- **Public changelog:** https://nango.dev/docs/updates/changelog
+
+### Verify the image
+
+The image is signed with [cosign](https://docs.sigstore.dev/cosign/) by Nango's release workflow. To check the signature of this release's exact image:
+
+```bash
+cosign verify nangohq/nango@sha256:415de7f9a239d86a88de4c3800db68a2cc6ec2d6ba726752a30b918d3c857410 \
+  --certificate-identity https://github.com/NangoHQ/nango/.github/workflows/managed-release.yaml@refs/heads/master \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+### Changes
+
+## [Unreleased]
+
+### Added
+
+- *(shared)* Add a switch back to the old URL interpolation (#8531)
+- *(agent)* Store every tool result and return its id (NAN-8560) (#8492)
+- *(self-hosting)* Send the managed version with telemetry uploads and exports (NAN-8584) (#8524)
+- *(webapp)* Replace the logs drawer with a docked operation panel (#8468)
+- *(webapp)* Show operation properties and payload in the panel (#8480)
+- *(logs)* Filter an operation's log lines by level and return level counts (#8474)
+- *(webapp)* Restyle an operation's log lines (#8495)
+- *(webapp)* List operations in the new data table (#8501)
+- *(webapp)* Redesign the logs filter toolbar (#8505)
+- *(webapp)* Redesign the logs empty and error states and add the MCP banner (#8526)
+- *(agent)* Delete stored agent session data when the session ends (NAN-8354) (#8483)
+- *(server)* Move environment deletion teardown to @nangohq/tasks (#8450)
+- *(connect)* Bind connect sessions to the browser they were issued to (NAN-7515) (#8532)
+- Add provider and function version to agent tool call events (#8545)
+- *(webapp)* Implement the environment settings v2 redesign (#8467)
+- *(integrations)* Add sandbox environment support for Visions Awards (#8551)
+- *(server)* Add public catalog providers API (#8503)
+- *(server)* Add public catalog functions API (#8506)
+- *(server)* Send first paid plan and first integration to ad conversion destinations (#8547)
+- *(webapp)* Redesign the logs time range picker (#8553)
+- *(webapp)* Move an operation's log lines onto the Table (#8537)
+- *(dev)* Add port slots for running several local stacks (#8336)
+- *(webhooks)* Add support for zoho crm webhooks (#8488)
+- *(metering)* Upload the billing S3 export from the cron instead of ClickHouse (#8568)
+- *(webapp)* Move the Audit page to the new logs components (#8569)
+- *(webapp)* Show the Agent Playground to accounts that can't use it (#8572)
+- *(agent-sessions)* Run query code on its own Lambda tenant (NAN-8690) (#8578)
+- *(integrations)* Add support for BytePlus ModelArk (#8558)
+- *(self-hosting)* Billable connections in the license and the registry (NAN-8613) (#8574)
+- *(self-hosting)* Record billable connections when the license names them (NAN-8613) (#8575)
+- Read templates only from catalog.json and remove flows.zero.json (#8479)
+- *(integrations)* Add support for new providers (#8609)
+- *(integrations)* Add support for new providers (#8608)
+- *(integrations)* Add support for new providers (#8591)
+- *(integrations)* Add support for new providers (#8549)
+- *(integrations)* Add support for new providers (#8600)
+
+### Changed
+
+- Changelog entry for December 1 (#8530)
+- Update version in manifest
+- *(deps)* Github.com/aws/aws-sdk-js-v3 (#8512)
+- *(deps)* Github.com/googleapis/google-cloud-node (#8514)
+- *(deps)* Github.com/dcastil/tailwind-merge (#8516)
+- *(deps)* Github.com/definitelytyped/definitelytyped (#8515)
+- Expand free self-hosting feature comparison (#8562)
+- Document log retention for self-hosted logs (#8570)
+- *(server)* Serve the catalog endpoints under /catalog (#8557)
+- Stop publishing the self-hosted image from merge-queue builds (#8541)
+- Document NANGO_URL_INTERPOLATION and secret key omission (#8566)
+- *(deps)* Github.com/babel/babel (#8513)
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/5b712bc76fb4e55120c357a01c055eaf542a9fb7 by Victor Lang'at
+- Redirect old URLs readers still hit (#8556)
+- *(webapp)* Apply design system decisions to the catalog (#8548)
+- Explain how to add an integration with your own app (#8606)
+
+### Fixed
+
+- *(slack-mcp)* Surface Slack refresh errors and keep PKCE on code exchange (#8471)
+- *(shared)* Keep a path in a URL value that is the whole host (#8529)
+- *(shared)* Normalise whole-host values in OAuth URLs (#8539)
+- *(deps)* Upgrade cross-spawn and react-router-dom (#8546)
+- *(mcp)* Clear query result errors for timeouts and unsettled promises (NAN-8640) (#8542)
+- *(server)* Drain in-flight lambda keep-warm run on shutdown (#8540)
+- Lock paid features on free self-hosted (#8571)
+- *(catalog)* Asign provider-specific UUIDs to aliases  (#8561)
+- *(persist)* Bind the agent session id to the task token (NAN-8559) (#8550)
+- *(integrations)* Loosen facebook-system-user token pattern and support neon org keys (#8583)
+- *(webapp)* Restore the empty card border and padding (#8584)
+- *(webapp)* Rename the catalog "Advanced…" setup option (#8582)
+- *(webapp)* Polish the new logs page (#8555)
+- *(integrations)* Retry Hunter rate limits and tighten its key pattern (#7762)
+- *(deps)* Pin ws to 8.23.1 (#8595)
+- *(webapp)* Match the dropdown menu size to the design-system buttons (#8590)
+- *(vulns)* Upgrade dompurify (#8615)
+
 ## Managed 1.7.5 (0.72.6)
 
 ## Managed Nango 1.7.5 (application 0.72.6)
