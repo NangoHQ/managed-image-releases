@@ -1,5 +1,77 @@
 # Managed image releases
 
+## Managed 1.7.8 (0.72.10)
+
+## Managed Nango 1.7.8 (application 0.72.10)
+
+- **Released:** 2026-12-21
+- **Docker image:** `nangohq/nango:managed-1.7.8-0.72.10-c3279d4a2350d7b89de96171dc7fbce17cc93485`
+- **Image digest:** `sha256:5026e0c840959f79d9d6bb314d7a9649342ade16714f9d177a10f0e6e1c56bdd`
+- **Pin CLI to:** `0.72.10`
+- **Compare:** https://github.com/NangoHQ/nango/compare/4071994d1ab0211368e29f9878fc5b8a635f46ad...c3279d4a2350d7b89de96171dc7fbce17cc93485
+- **Public changelog:** https://nango.dev/docs/updates/changelog
+
+### Verify the image
+
+The image is signed with [cosign](https://docs.sigstore.dev/cosign/) by Nango's release workflow. To check the signature of this release's exact image:
+
+```bash
+cosign verify nangohq/nango@sha256:5026e0c840959f79d9d6bb314d7a9649342ade16714f9d177a10f0e6e1c56bdd \
+  --certificate-identity https://github.com/NangoHQ/nango/.github/workflows/managed-release.yaml@refs/heads/master \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+### Changes
+
+## [Unreleased]
+
+### Added
+
+- *(webapp)* Show API key expiry (#8748)
+- *(plans)* Update plan caps (#8758)
+- *(shared)* Store agent signups (#8685)
+- *(server)* Add the agent signup endpoint (#8695)
+- *(webapp)* Refresh the Metrics page (#8712)
+- *(webapp)* Improve keyboard navigation in the dashboard (#8757)
+- *(connect-ui)* Add Sentry error reporting to Connect UI (#8753)
+- *(design-system)* Add a type token for uppercase labels (#8688)
+- *(connect-ui)* Fetch providers from an internal /connect endpoint (#8760)
+- *(integrations)* Add support for new providers (#8787)
+- *(integrations)* Add support for new providers (#8785)
+- *(jobs)* Add RUNNER_EGRESS_DNS_CIDRS and default runner egress ports to the pod ports (#8698)
+- *(integrations)* Add support for Everlaw MCP (#8781)
+- *(webhooks)* Route Jira webhooks on atlassian-service-account-oauth2 (#8788)
+- *(providers)* Support passphrase-protected private keys for snowflake-jwt (#8769)
+- *(server)* Suspend an account with a single field (#8789)
+- *(server)* Switch signup to a self-updating disposable domain list (#8808)
+- *(catalog)* Copy catalog syncs from their versioned files (#8610)
+- *(lambda)* Add minimal dd env vars (#8818)
+- *(integrations)* Add support for new providers (#8816)
+- *(agent-sessions)* Discover public MCP tools before connection (#8817)
+
+### Changed
+
+- Changelog entries for December 16 (#8777)
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/dce6873a2ffc0190a05495d558457fbb46d84afd by Marcin Dobrowolski
+- Update version in manifest
+
+### Fixed
+
+- *(server)* Block uqu.me signups (#8764)
+- *(shared)* Fix the slow connection list filtered by end user (#8768)
+- *(oauth)* Generate OAuth state with crypto.randomUUID (NAN-9037) (#8772)
+- Fix Docker Hub pull failures in image builds (#8778)
+- *(deps)* Bump vite to 8.3.8 (#8784)
+- *(providers)* Restrict the amazon token host (#8776)
+- *(connect-ui)* Fix startup and reload failures (#8752)
+- *(server)* Move the signup domain blocklist into environment variables (#8766)
+- Fix broken links and typos (#8786)
+- *(server)* Block subdomains of blocked signup email domains (#8801)
+- *(webapp)* Remove user location from dashboard Sentry events (#8773)
+- *(lambda-runner)* Remove datadog wrapper (#8814)
+- *(providers)* Use the connection's region for zoho-desk proxy calls (#8810)
+- *(integrations)* Accept FreJun live API keys (#8815)
+
 ## Managed 1.7.7 (0.72.10)
 
 ## Managed Nango 1.7.7 (application 0.72.10)
