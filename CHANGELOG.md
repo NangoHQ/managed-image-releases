@@ -1,5 +1,46 @@
 # Managed image releases
 
+## Managed 1.7.9 (0.72.10)
+
+## Managed Nango 1.7.9 (application 0.72.10)
+
+- **Released:** 2026-12-22
+- **Docker image:** `nangohq/nango:managed-1.7.9-0.72.10-9781973655a77e49c092881c0dea30677a2a6161`
+- **Image digest:** `sha256:b7343de04f13d5cb9ebd1ad01b08f0ee0d23588011ebeee9fa3ca10e7cfd49ac`
+- **Pin CLI to:** `0.72.10`
+- **Compare:** https://github.com/NangoHQ/nango/compare/c3279d4a2350d7b89de96171dc7fbce17cc93485...9781973655a77e49c092881c0dea30677a2a6161
+- **Public changelog:** https://nango.dev/docs/updates/changelog
+
+### Verify the image
+
+The image is signed with [cosign](https://docs.sigstore.dev/cosign/) by Nango's release workflow. To check the signature of this release's exact image:
+
+```bash
+cosign verify nangohq/nango@sha256:b7343de04f13d5cb9ebd1ad01b08f0ee0d23588011ebeee9fa3ca10e7cfd49ac \
+  --certificate-identity https://github.com/NangoHQ/nango/.github/workflows/managed-release.yaml@refs/heads/master \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+### Changes
+
+## [Unreleased]
+
+### Added
+
+- *(rbac)* Limit non-admin roles to specific environments (#8577)
+- *(connect-ui)* Add browser and environment context to Sentry events (#8824)
+- *(webhooks)* Add the webhook_deliveries table (NAN-9200) (#8790)
+
+### Changed
+
+- Update version in manifest
+
+### Fixed
+
+- *(webapp)* Fix Metrics page borders and setup card copy (#8825)
+- *(webapp)* Clear support chat storage and reset analytics device on signout (#8831)
+- Vuln fixes (#8836)
+
 ## Managed 1.7.8 (0.72.10)
 
 ## Managed Nango 1.7.8 (application 0.72.10)
